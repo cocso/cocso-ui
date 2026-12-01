@@ -474,6 +474,12 @@ public enum CocsoTokens {
         public static func textOnInfo(_ scheme: ColorScheme, brand _: CocsoBrand = .base) -> SwiftUI.Color {
             scheme == .dark ? SwiftUI.Color(hex: 0xFFFFFF) : SwiftUI.Color(hex: 0xFFFFFF)
         }
+        public static func textOnInverse(_ scheme: ColorScheme, brand _: CocsoBrand = .base) -> SwiftUI.Color {
+            scheme == .dark ? SwiftUI.Color(hex: 0x131416) : SwiftUI.Color(hex: 0xFFFFFF)
+        }
+        public static func textOnInverseSecondary(_ scheme: ColorScheme, brand _: CocsoBrand = .base) -> SwiftUI.Color {
+            scheme == .dark ? SwiftUI.Color(hex: 0x58616A) : SwiftUI.Color(hex: 0xB1B8BE)
+        }
         public static func textOnPrimary(
             _ scheme: ColorScheme,
             brand: CocsoBrand = .base

@@ -78,6 +78,21 @@ data:
       values:
         light: $color.neutral-500
         dark: $color.neutral-500
+    # Foreground on `surface.inverse` (tooltips, dark footers, inverted
+    # banners). Before these existed the Tooltip painted its text with
+    # `surface.primary` — right by coincidence, wrong by role — and an app's
+    # dark footer had to reach for raw `white`/`neutral-300`, which do not
+    # flip when `surface.inverse` does (it is `white` in the dark theme).
+    # Both follow the inverse surface: 18.43 / 9.19 on light `neutral-950`,
+    # 18.43 / 6.30 on dark `white`.
+    $color.text.on-inverse:
+      values:
+        light: $color.white
+        dark: $color.neutral-950
+    $color.text.on-inverse-secondary:
+      values:
+        light: $color.neutral-300
+        dark: $color.neutral-600
     $color.surface.primary:
       values:
         light: $color.white
