@@ -60,7 +60,7 @@
     overflow: visible;
     font-size: var(--cocso-text-xs);
     line-height: 1.5;
-    color: var(--cocso-color-surface-primary);
+    color: var(--cocso-color-text-on-inverse);
     background-color: var(--cocso-color-surface-inverse);
     border-radius: var(--cocso-radius-2);
     animation-duration: var(--cocso-duration-fast);

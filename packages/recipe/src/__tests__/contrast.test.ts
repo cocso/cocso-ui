@@ -384,6 +384,37 @@ describe("Colors used as bare text clear AA on every surface", () => {
 });
 
 /**
+ * Foregrounds for the inverse surface.
+ *
+ * `surface-inverse` flips with the theme (near-black in light, white in dark),
+ * so text on it must flip with it. Raw `white`/`neutral-300` — what an app's
+ * dark footer reached for before these tokens existed — stays put and lands
+ * white-on-white in the dark theme. Both tiers are body text, so both must
+ * clear AA.
+ */
+const INVERSE_TEXT_TOKENS = [
+  "text-on-inverse",
+  "text-on-inverse-secondary",
+] as const;
+
+describe("Text on the inverse surface clears AA in both themes", () => {
+  describe.each([
+    ["light", LIGHT_ALIASES],
+    ["dark", DARK_ALIASES],
+  ])("%s theme", (_theme, aliases) => {
+    it.each(INVERSE_TEXT_TOKENS)("%s on surface-inverse", (token) => {
+      const foreground = resolve(token, aliases);
+      const background = resolve("surface-inverse", aliases);
+      expect(foreground).not.toBeNull();
+      expect(background).not.toBeNull();
+      expect(
+        contrast(background as string, foreground as string)
+      ).toBeGreaterThanOrEqual(AA_NORMAL_TEXT);
+    });
+  });
+});
+
+/**
  * What this check covers, asserted rather than assumed.
  *
  * `RECIPES` is written out by hand, and a hand-written list is the thing that

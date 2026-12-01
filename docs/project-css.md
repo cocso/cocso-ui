@@ -65,7 +65,7 @@ Semantic tokens follow the pattern `--cocso-{category}-{role}` and map to exactl
 
 | Category | Role examples | Purpose |
 |---|---|---|
-| `text` | `primary`, `secondary`, `tertiary`, `disabled`, `muted`, `on-primary`, `on-success`, `on-danger`, `on-info`, `on-warning` | Text and label colors |
+| `text` | `primary`, `secondary`, `tertiary`, `disabled`, `muted`, `on-primary`, `on-success`, `on-danger`, `on-info`, `on-warning`, `on-inverse`, `on-inverse-secondary` | Text and label colors; `on-inverse*` is text on `surface-inverse` (tooltips, inverted footers) and flips with it |
 | `surface` | `primary`, `secondary`, `inverse`, `neutral`, `glass` | Background layer hierarchy; `glass` is the tint of a translucent pane over scrolling content (tab bars, floating cards) |
 | `border` | `primary`, `secondary`, `strong`, `glass` | Container and separator strokes; `glass` is the edge of a glass pane |
 | `overlay` | `subtle`, `muted`, `strong` | Translucent tints laid over an unknown background (hover fills, hairline washes) |
@@ -77,7 +77,7 @@ Semantic tokens follow the pattern `--cocso-{category}-{role}` and map to exactl
 | `duration` | `fast`, `normal`, `slow`, `decorative`, `decorative-slow` | Transition/animation timing |
 | `easing` | `default`, `soft`, `entrance`, `accordion` | Transition/animation curves |
 
-**Status:** 73 semantic tokens defined (59 color + 5 shadow + 5 duration + 4 easing). All 19 recipes reference semantic color tokens exclusively (primitive direct reference: 0). All CSS module shadow and motion values reference semantic tokens.
+**Status:** 75 semantic tokens defined (61 color + 5 shadow + 5 duration + 4 easing). All 19 recipes reference semantic color tokens exclusively (primitive direct reference: 0). All CSS module shadow and motion values reference semantic tokens.
 
 **Subtle fill vs. feedback surface:** `interactive-*-subtle` is the low-emphasis *fill* of an actionable element (subtle badge, text/ghost button hover). `feedback-*-subtle` is the *status surface* of a non-actionable element (alert background). They may resolve to the same primitive; do not merge them.
 
@@ -98,6 +98,7 @@ Measured against the light theme's `surface-primary` (`#ffffff`) and `surface-se
 | `text-secondary` | 6.30 | 5.77 | 5.98 | 5.25 |
 | `text-tertiary` | 3.08 | 2.82 | 4.09 | 3.59 |
 | `text-muted` | 4.51 | 4.13 | 4.09 | 3.59 |
+| `text-on-inverse` / `-secondary` (on `surface-inverse`) | 18.43 / 9.19 | — | 18.43 / 6.30 | — |
 | `feedback-*` base (fills only) | ~4.6 | ~4.2 | 5.36–5.96 | 4.70–5.23 |
 | `feedback-*-text` | ~6.0 | ~5.5 | 6.59–10.14 | 6.59–8.90 |
 

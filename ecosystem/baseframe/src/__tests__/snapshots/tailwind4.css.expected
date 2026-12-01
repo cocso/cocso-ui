@@ -156,6 +156,8 @@
   --color-text-on-info: var(--cocso-color-text-on-info);
   --color-text-on-warning: var(--cocso-color-text-on-warning);
   --color-text-muted: var(--cocso-color-text-muted);
+  --color-text-on-inverse: var(--cocso-color-text-on-inverse);
+  --color-text-on-inverse-secondary: var(--cocso-color-text-on-inverse-secondary);
   --color-surface-primary: var(--cocso-color-surface-primary);
   --color-surface-secondary: var(--cocso-color-surface-secondary);
   --color-surface-inverse: var(--cocso-color-surface-inverse);

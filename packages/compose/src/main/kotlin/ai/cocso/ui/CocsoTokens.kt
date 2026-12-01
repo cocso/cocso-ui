@@ -471,6 +471,14 @@ object CocsoTokens {
             if (isSystemInDarkTheme()) ComposeColor(0xFFFFFFFF) else ComposeColor(0xFFFFFFFF)
         @Composable
         @ReadOnlyComposable
+        fun textOnInverse(): ComposeColor =
+            if (isSystemInDarkTheme()) ComposeColor(0xFF131416) else ComposeColor(0xFFFFFFFF)
+        @Composable
+        @ReadOnlyComposable
+        fun textOnInverseSecondary(): ComposeColor =
+            if (isSystemInDarkTheme()) ComposeColor(0xFF58616A) else ComposeColor(0xFFB1B8BE)
+        @Composable
+        @ReadOnlyComposable
         fun textOnPrimary(): ComposeColor = when (LocalCocsoBrand.current) {
             CocsoBrand.Cocso -> CocsoBrandCocso.Color.textOnPrimary()
             else -> if (isSystemInDarkTheme()) ComposeColor(0xFF131416) else ComposeColor(0xFFFFFFFF)

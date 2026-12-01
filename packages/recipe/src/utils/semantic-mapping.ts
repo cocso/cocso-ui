@@ -19,6 +19,8 @@ export const SEMANTIC_TO_PRIMITIVE: Readonly<Record<string, string>> = {
   "text-on-info": "white",
   "text-on-warning": "neutral-950",
   "text-muted": "neutral-500",
+  "text-on-inverse": "white",
+  "text-on-inverse-secondary": "neutral-300",
 
   // --- surface ---
   "surface-primary": "white",

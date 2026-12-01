@@ -32,6 +32,8 @@
   --cocso-color-text-on-info: var(--cocso-color-white);
   --cocso-color-text-on-warning: var(--cocso-color-neutral-950);
   --cocso-color-text-muted: var(--cocso-color-neutral-500);
+  --cocso-color-text-on-inverse: var(--cocso-color-neutral-950);
+  --cocso-color-text-on-inverse-secondary: var(--cocso-color-neutral-600);
   --cocso-color-surface-primary: var(--cocso-color-neutral-950);
   --cocso-color-surface-secondary: var(--cocso-color-neutral-900);
   --cocso-color-surface-inverse: var(--cocso-color-white);
