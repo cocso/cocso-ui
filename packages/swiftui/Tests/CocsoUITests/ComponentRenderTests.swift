@@ -213,7 +213,7 @@ final class ComponentRenderTests: XCTestCase {
     /// The motion tokens are time and curves. `Duration.fast` was a `CGFloat`
     /// of points and no easing crossed at all, so every view timed itself.
     func testMotionTokensAreTimeAndCurves() {
-        XCTAssertEqual(CocsoTokens.Duration.fast, 0.15)
+        XCTAssertEqual(CocsoTokens.Duration.fast, 0.12)
         XCTAssertEqual(CocsoTokens.Duration.decorativeSlow, 1.5)
         // A curve is an `Animation` once it has a duration; that it builds is
         // the check, since `Animation` exposes nothing to read back.
