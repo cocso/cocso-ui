@@ -133,6 +133,8 @@
   --easing-soft: var(--cocso-easing-soft);
   --easing-entrance: var(--cocso-easing-entrance);
   --easing-accordion: var(--cocso-easing-accordion);
+  --easing-in-out: var(--cocso-easing-in-out);
+  --easing-spring: var(--cocso-easing-spring);
   --shadow-thumb: var(--cocso-shadow-thumb);
   --shadow-card: var(--cocso-shadow-card);
   --shadow-dropdown: var(--cocso-shadow-dropdown);

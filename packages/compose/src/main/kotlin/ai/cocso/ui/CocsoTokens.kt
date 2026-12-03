@@ -620,16 +620,18 @@ object CocsoTokens {
     object Duration {
         val decorative: Int = 750
         val decorativeSlow: Int = 1500
-        val fast: Int = 150
+        val fast: Int = 120
         val normal: Int = 200
-        val slow: Int = 250
+        val slow: Int = 280
     }
 
     object Easing {
         val accordion: ComposeEasing = CubicBezierEasing(0.87f, 0f, 0.13f, 1f)
         val default: ComposeEasing = CubicBezierEasing(0.42f, 0f, 0.58f, 1f)
-        val entrance: ComposeEasing = CubicBezierEasing(0.16f, 1f, 0.3f, 1f)
+        val entrance: ComposeEasing = CubicBezierEasing(0.22f, 1f, 0.36f, 1f)
+        val inOut: ComposeEasing = CubicBezierEasing(0.65f, 0f, 0.35f, 1f)
         val soft: ComposeEasing = CubicBezierEasing(0.25f, 0.1f, 0.25f, 1f)
+        val spring: ComposeEasing = CubicBezierEasing(0.34f, 1.56f, 0.64f, 1f)
     }
 
 }

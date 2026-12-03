@@ -75,9 +75,9 @@ Semantic tokens follow the pattern `--cocso-{category}-{role}` and map to exactl
 | `alpha` | `shadow1`, `shadow2`, `shadow3` | Semi-transparent overlay values |
 | `shadow` | `thumb`, `card`, `dropdown`, `popover`, `dialog` | Surface elevation levels |
 | `duration` | `fast`, `normal`, `slow`, `decorative`, `decorative-slow` | Transition/animation timing |
-| `easing` | `default`, `soft`, `entrance`, `accordion` | Transition/animation curves |
+| `easing` | `default`, `soft`, `entrance`, `accordion`, `in-out`, `spring` | Transition/animation curves |
 
-**Status:** 75 semantic tokens defined (61 color + 5 shadow + 5 duration + 4 easing). All 19 recipes reference semantic color tokens exclusively (primitive direct reference: 0). All CSS module shadow and motion values reference semantic tokens.
+**Status:** 75 semantic tokens defined (61 color + 5 shadow + 5 duration + 6 easing). All 19 recipes reference semantic color tokens exclusively (primitive direct reference: 0). All CSS module shadow and motion values reference semantic tokens.
 
 **Subtle fill vs. feedback surface:** `interactive-*-subtle` is the low-emphasis *fill* of an actionable element (subtle badge, text/ghost button hover). `feedback-*-subtle` is the *status surface* of a non-actionable element (alert background). They may resolve to the same primitive; do not merge them.
 
@@ -189,7 +189,7 @@ pnpm --filter @cocso-ui/css lint
 ## Roadmap
 
 - ~~Semantic color token layer~~ — Complete. 52 semantic color tokens, all 19 recipes migrated.
-- ~~Semantic shadow + motion token layer~~ — Complete. 5 shadow tokens + 9 motion tokens (5 duration + 4 easing). All CSS modules migrated.
+- ~~Semantic shadow + motion token layer~~ — Complete. 5 shadow tokens + 11 motion tokens (5 duration + 6 easing). All CSS modules migrated.
 - Typography semantic tokens — requires recipe type system changes (`fontSize: TypographyTokenRef | number`). Separate PR.
 - Document token inventory in `apps/website`.
 - Add dark mode overrides for semantic tokens via `light-dark()` CSS function or `[data-theme="dark"]` attribute.
