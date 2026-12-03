@@ -189,9 +189,9 @@ describe("A themed token resolves differently per theme", () => {
 });
 
 const SWIFT_ENTRANCE =
-  /public static func entrance\(_ duration: TimeInterval\) -> Animation \{\n\s+\.timingCurve\(0\.16, 1, 0\.3, 1, duration: duration\)/;
+  /public static func entrance\(_ duration: TimeInterval\) -> Animation \{\n\s+\.timingCurve\(0\.22, 1, 0\.36, 1, duration: duration\)/;
 const KOTLIN_ENTRANCE =
-  /val entrance: ComposeEasing = CubicBezierEasing\(0\.16f, 1f, 0\.3f, 1f\)/;
+  /val entrance: ComposeEasing = CubicBezierEasing\(0\.22f, 1f, 0\.36f, 1f\)/;
 const KOTLIN_DURATION_BLOCK = /object Duration \{([\s\S]*?)\n {4}\}/;
 const CSS_EASING_DECL = /--cocso-easing-([a-z-]+):/g;
 const CSS_DURATION_DECL = /--cocso-duration-([a-z-]+):/g;
@@ -206,9 +206,9 @@ const MOTION_TOKEN = /^\$(easing|duration)\./;
 describe("Motion tokens are time and curves, not lengths", () => {
   it("emits a duration in seconds on Swift and milliseconds on Kotlin", () => {
     expect(output.swift).toContain(
-      "public static let fast: TimeInterval = 0.15"
+      "public static let fast: TimeInterval = 0.12"
     );
-    expect(output.kotlin).toContain("val fast: Int = 150");
+    expect(output.kotlin).toContain("val fast: Int = 120");
     const duration = output.kotlin.match(KOTLIN_DURATION_BLOCK)?.[1] ?? "";
     expect(duration).not.toContain(".dp");
   });

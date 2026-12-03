@@ -613,9 +613,9 @@ public enum CocsoTokens {
     public enum Duration {
         public static let decorative: TimeInterval = 0.75
         public static let decorativeSlow: TimeInterval = 1.5
-        public static let fast: TimeInterval = 0.15
+        public static let fast: TimeInterval = 0.12
         public static let normal: TimeInterval = 0.2
-        public static let slow: TimeInterval = 0.25
+        public static let slow: TimeInterval = 0.28
     }
 
     public enum Easing {
@@ -627,13 +627,21 @@ public enum CocsoTokens {
         public static func `default`(_ duration: TimeInterval) -> Animation {
             .timingCurve(0.42, 0, 0.58, 1, duration: duration)
         }
-        /// `cubic-bezier(0.16, 1, 0.3, 1)`, as `.timingCurve`.
+        /// `cubic-bezier(0.22, 1, 0.36, 1)`, as `.timingCurve`.
         public static func entrance(_ duration: TimeInterval) -> Animation {
-            .timingCurve(0.16, 1, 0.3, 1, duration: duration)
+            .timingCurve(0.22, 1, 0.36, 1, duration: duration)
+        }
+        /// `cubic-bezier(0.65, 0, 0.35, 1)`, as `.timingCurve`.
+        public static func inOut(_ duration: TimeInterval) -> Animation {
+            .timingCurve(0.65, 0, 0.35, 1, duration: duration)
         }
         /// `cubic-bezier(0.25, 0.1, 0.25, 1)`, as `.timingCurve`.
         public static func soft(_ duration: TimeInterval) -> Animation {
             .timingCurve(0.25, 0.1, 0.25, 1, duration: duration)
+        }
+        /// `cubic-bezier(0.34, 1.56, 0.64, 1)`, as `.timingCurve`.
+        public static func spring(_ duration: TimeInterval) -> Animation {
+            .timingCurve(0.34, 1.56, 0.64, 1, duration: duration)
         }
     }
 
