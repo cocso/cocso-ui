@@ -1,9 +1,13 @@
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 
+import { enUS } from "date-fns/locale";
 import { DayPicker } from "./day-picker";
 
 const trigger = <button type="button">Select date</button>;
+
+// react-datepicker's own English names, which must not leak through.
+const DATEPICKER_ENGLISH = /^(Choose|Not available)\b/;
 
 describe("DayPicker", () => {
   describe("rendering", () => {
@@ -21,7 +25,7 @@ describe("DayPicker", () => {
 
     it("does not show the calendar before the trigger is clicked", () => {
       render(<DayPicker trigger={trigger} />);
-      expect(screen.queryByLabelText("Select date")).not.toBeInTheDocument();
+      expect(screen.queryByLabelText("날짜 선택")).not.toBeInTheDocument();
     });
   });
 
@@ -32,7 +36,7 @@ describe("DayPicker", () => {
         screen.getByRole("button", { name: "Select date" })
       );
       await waitFor(() => {
-        expect(screen.getByLabelText("Select date")).toBeInTheDocument();
+        expect(screen.getByLabelText("날짜 선택")).toBeInTheDocument();
       });
     });
 
@@ -146,27 +150,25 @@ describe("DayPicker", () => {
       await openAt({ onValueChange, value: new Date(2026, 9, 15) });
 
       await userEvent.click(
-        screen.getByRole("button", { name: "Choose year and month" })
+        screen.getByRole("button", { name: "연도와 월 선택" })
       );
       expect(
-        screen.queryByRole("button", { name: "Choose year and month" })
+        screen.queryByRole("button", { name: "연도와 월 선택" })
       ).toBeNull();
       expect(
-        screen.getByRole("button", { name: "Back to days" })
+        screen.getByRole("button", { name: "날짜로 돌아가기" })
       ).toHaveTextContent("2026년");
       expect(screen.getByRole("button", { name: "10월" })).toHaveAttribute(
         "aria-current",
         "date"
       );
 
-      await userEvent.click(
-        screen.getByRole("button", { name: "Previous year" })
-      );
+      await userEvent.click(screen.getByRole("button", { name: "이전 해" }));
       await userEvent.click(screen.getByRole("button", { name: "3월" }));
 
       expect(screen.getByText("2025년 3월")).toBeInTheDocument();
       expect(
-        screen.getByRole("button", { name: "Choose year and month" })
+        screen.getByRole("button", { name: "연도와 월 선택" })
       ).toHaveFocus();
       // Moving around is not picking: the value stays until a day is chosen.
       expect(onValueChange).not.toHaveBeenCalled();
@@ -175,10 +177,10 @@ describe("DayPicker", () => {
     it("returns to the days without moving when the year is pressed", async () => {
       await openAt({ value: new Date(2026, 9, 15) });
       await userEvent.click(
-        screen.getByRole("button", { name: "Choose year and month" })
+        screen.getByRole("button", { name: "연도와 월 선택" })
       );
       await userEvent.click(
-        screen.getByRole("button", { name: "Back to days" })
+        screen.getByRole("button", { name: "날짜로 돌아가기" })
       );
       expect(screen.getByText("2026년 10월")).toBeInTheDocument();
     });
@@ -190,17 +192,15 @@ describe("DayPicker", () => {
         value: new Date(2026, 5, 1),
       });
       await userEvent.click(
-        screen.getByRole("button", { name: "Choose year and month" })
+        screen.getByRole("button", { name: "연도와 월 선택" })
       );
 
       expect(screen.getByRole("button", { name: "2월" })).toBeDisabled();
       expect(screen.getByRole("button", { name: "3월" })).toBeEnabled();
       expect(screen.getByRole("button", { name: "8월" })).toBeEnabled();
       expect(screen.getByRole("button", { name: "9월" })).toBeDisabled();
-      expect(
-        screen.getByRole("button", { name: "Previous year" })
-      ).toBeDisabled();
-      expect(screen.getByRole("button", { name: "Next year" })).toBeDisabled();
+      expect(screen.getByRole("button", { name: "이전 해" })).toBeDisabled();
+      expect(screen.getByRole("button", { name: "다음 해" })).toBeDisabled();
     });
   });
 
@@ -223,7 +223,60 @@ describe("DayPicker", () => {
       });
       expect(document.querySelector('[role="menu"]')).toBeNull();
       expect(
-        screen.getByRole("dialog", { name: "Select date" })
+        screen.getByRole("dialog", { name: "날짜 선택" })
+      ).toBeInTheDocument();
+    });
+  });
+
+  describe("labels", () => {
+    it("speaks the calendar's own language by default", async () => {
+      render(<DayPicker trigger={trigger} />);
+      await userEvent.click(
+        screen.getByRole("button", { name: "Select date" })
+      );
+      await waitFor(() => {
+        expect(screen.getByRole("dialog", { name: "날짜 선택" })).toBeVisible();
+      });
+      expect(screen.getByRole("button", { name: "이전 달" })).toBeVisible();
+      expect(screen.getByRole("button", { name: "다음 달" })).toBeVisible();
+      expect(screen.queryAllByLabelText(DATEPICKER_ENGLISH)).toHaveLength(0);
+    });
+
+    it("follows an English locale", async () => {
+      render(<DayPicker locale={enUS} trigger={trigger} />);
+      await userEvent.click(
+        screen.getByRole("button", { name: "Select date" })
+      );
+      await waitFor(() => {
+        expect(
+          screen.getByRole("dialog", { name: "Select date" })
+        ).toBeVisible();
+      });
+      expect(
+        screen.getByRole("button", { name: "Previous month" })
+      ).toBeVisible();
+      expect(
+        screen.getByRole("button", { name: "Choose year and month" })
+      ).toBeVisible();
+    });
+
+    it("lets labels override the locale's words", async () => {
+      render(
+        <DayPicker labels={{ previousMonth: "지난달" }} trigger={trigger} />
+      );
+      await userEvent.click(
+        screen.getByRole("button", { name: "Select date" })
+      );
+      await waitFor(() => {
+        expect(screen.getByRole("button", { name: "지난달" })).toBeVisible();
+      });
+      expect(screen.getByRole("button", { name: "다음 달" })).toBeVisible();
+    });
+
+    it("names its placeholder in the locale's language", () => {
+      render(<DayPicker />);
+      expect(
+        screen.getByRole("button", { name: "날짜 선택" })
       ).toBeInTheDocument();
     });
   });

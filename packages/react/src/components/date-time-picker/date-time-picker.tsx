@@ -15,6 +15,11 @@ import { Button } from "../button";
 import { Popover } from "../popover";
 import "../picker/picker-chrome.module.css";
 import "../picker/picker-day-grid.module.css";
+import { CalendarContainer } from "../picker/calendar-container";
+import {
+  type PickerLabels,
+  resolvePickerLabels,
+} from "../picker/picker-labels";
 import {
   CalendarTitle,
   useYearMonthView,
@@ -27,6 +32,8 @@ export interface DateTimePickerProps
   dateFormat?: string;
   disabled?: boolean;
   filterTime?: (date: Date) => boolean;
+  /** Overrides the words the picker says; the rest follow `locale`. */
+  labels?: PickerLabels;
   locale?: Locale;
   maxDate?: Date;
   /** The latest time of day. Taken from `maxDate` on the day it falls on. */
@@ -35,6 +42,7 @@ export interface DateTimePickerProps
   /** The earliest time of day. Taken from `minDate` on the day it falls on. */
   minTime?: Date;
   onValueChange?: (value: Date | null) => void;
+  /** The time list's name. Defaults to `labels.time`. */
   timeCaption?: string;
   timeIntervals?: number;
   trigger?: ReactElement;
@@ -79,8 +87,9 @@ export function DateTimePicker({
   disabled,
   trigger,
   locale = ko,
+  labels,
   dateFormat = "yyyy년 MM월 dd일 HH:mm",
-  timeCaption = "시각",
+  timeCaption,
   timeIntervals = 30,
   minDate,
   maxDate,
@@ -90,6 +99,7 @@ export function DateTimePicker({
   ...props
 }: DateTimePickerProps) {
   const [open, setOpen] = useState<boolean>(false);
+  const text = resolvePickerLabels(locale, labels);
   // The day the reader is working on before they have picked a time. A date
   // click leaves the popover open, so this is what the calendar shows and what
   // the time list is bounded against.
@@ -163,13 +173,13 @@ export function DateTimePicker({
               <Button disabled={disabled} size="small" variant="outline">
                 {value
                   ? format(value, dateFormat, { locale })
-                  : "Select date and time"}
+                  : text.selectDateTime}
               </Button>
             )
           }
         />
         <Popover.Content
-          aria-label="Select date and time"
+          aria-label={text.selectDateTime}
           className={styles.content}
         >
           {/* Both views stay mounted and only `hidden` flips, so the pressed
@@ -178,6 +188,7 @@ export function DateTimePicker({
           <YearMonthView
             currentMonthRef={calendar.currentMonthRef}
             hidden={calendar.view !== "month"}
+            labels={text}
             locale={locale}
             maxDate={maxDate}
             minDate={minDate}
@@ -190,6 +201,8 @@ export function DateTimePicker({
           />
           <div hidden={calendar.view !== "day"}>
             <DatePicker
+              calendarContainer={CalendarContainer}
+              chooseDayAriaLabelPrefix={text.choose}
               dateFormat={dateFormat}
               dayClassName={(date) => {
                 const day = date.getDay();
@@ -202,6 +215,7 @@ export function DateTimePicker({
                 return "";
               }}
               disabled={disabled}
+              disabledDayAriaLabelPrefix={text.unavailable}
               filterTime={filterTime}
               // Six weeks always, for the same reason as DayPicker: a five-week month made
               // the panel shorter, and paging into a six-week one could flip it above the trigger.
@@ -213,6 +227,7 @@ export function DateTimePicker({
               maxTime={bounds.maxTime}
               minDate={minDate}
               minTime={bounds.minTime}
+              monthAriaLabelPrefix={text.month}
               onChange={handleChange}
               onMonthChange={calendar.setViewDate}
               openToDate={calendar.viewDate}
@@ -226,6 +241,7 @@ export function DateTimePicker({
                 <>
                   <CalendarTitle
                     date={date}
+                    label={text.chooseYearMonth}
                     locale={locale}
                     onPress={(panel) => calendar.openMonths(date, panel)}
                     ref={calendar.titleRef}
@@ -233,7 +249,7 @@ export function DateTimePicker({
 
                   <div className={styles.menu}>
                     <Button
-                      aria-label="Previous month"
+                      aria-label={text.previousMonth}
                       className={styles.arrow}
                       disabled={prevMonthButtonDisabled}
                       onClick={decreaseMonth}
@@ -245,7 +261,7 @@ export function DateTimePicker({
                       <ArrowIOSBackwardIcon />
                     </Button>
                     <Button
-                      aria-label="Next month"
+                      aria-label={text.nextMonth}
                       className={styles.arrow}
                       disabled={nextMonthButtonDisabled}
                       onClick={increaseMonth}
@@ -262,7 +278,7 @@ export function DateTimePicker({
               selected={selected ?? undefined}
               showPopperArrow={false}
               showTimeSelect
-              timeCaption={timeCaption}
+              timeCaption={timeCaption ?? text.time}
               timeIntervals={timeIntervals}
             />
           </div>

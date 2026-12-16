@@ -244,6 +244,20 @@ When asked to review comments on a GitHub PR:
   (`Localizable.strings` / `res/values/strings.xml`, en and ko), never a
   literal. Five views said "On", "Off", "Mixed", "Loading" and "Show password"
   in English to every user. `mobile-views.test.ts` enforces it.
+- A web component MUST NOT say a fixed English word to a user it cannot
+  localize. Accessible names, placeholders and panel names take a
+  `labels` override and a default per language: the pickers follow their
+  date-fns `locale`, which already decides the month names on screen; a
+  component without one takes `locale?: "en" | "ko"` the way `Pagination`
+  does. The pickers once showed "2026년 10월" and announced "Previous
+  month", and the password field's reveal button said "Show password" to a
+  Korean portal. A library's own English strings count too: react-datepicker
+  names its container "Choose Date" and every day "Choose …" unless told
+  otherwise.
+- A control's press target MUST be at least 24×24px (WCAG 2.5.8), even when
+  its glyph is smaller. Grow the hit area with a pseudo-element around the
+  glyph rather than the box, so the glyph and the layout it reserves stay
+  put — the password reveal button was its 16px icon and nothing more.
 - Glass (`surface-glass`, `border-glass`, `Card`/`Button variant="glass"`,
   `CCGlass`) is for layers that float over scrolling content — tab bars,
   navigation bars, a composer's buttons, a card over a photo — not for surfaces

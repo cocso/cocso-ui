@@ -163,6 +163,17 @@ description: A text field for collecting user input.
         default: "false",
         description: "Overlays a button inside the field that reveals the value. It switches `type` between `password` and `text`, so the browser's password save and autofill — which key off `autocomplete` — are unaffected. It is not inferred from `type=\"password\"`, so an existing field does not grow a button on upgrade.",
       },
+      {
+        name: "locale",
+        type: '"en" | "ko"',
+        default: '"en"',
+        description: "The language of the reveal button's accessible name (\"Show password\" / \"비밀번호 보기\").",
+      },
+      {
+        name: "labels",
+        type: "{ showPassword?: string; hidePassword?: string }",
+        description: "Overrides the reveal button's accessible names. Anything left out follows `locale`.",
+      },
     ]}
   />
 </Section>
