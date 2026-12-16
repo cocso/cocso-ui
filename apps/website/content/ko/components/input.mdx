@@ -163,6 +163,17 @@ description: 사용자 입력을 수집하기 위한 텍스트 필드입니다.
         default: "false",
         description: "값을 드러내는 버튼을 입력 필드 안에 겹쳐 표시합니다. `type`을 `password`와 `text` 사이에서 바꾸는 방식이라 브라우저의 비밀번호 저장·자동완성(`autocomplete` 기준)에는 영향이 없습니다. `type=\"password\"`에서 자동으로 켜지지 않으므로, 기존 필드가 업그레이드만으로 버튼이 생기지 않습니다.",
       },
+      {
+        name: "locale",
+        type: '"en" | "ko"',
+        default: '"en"',
+        description: "값 보기 버튼의 접근성 이름 언어입니다(\"Show password\" / \"비밀번호 보기\").",
+      },
+      {
+        name: "labels",
+        type: "{ showPassword?: string; hidePassword?: string }",
+        description: "값 보기 버튼의 접근성 이름을 바꿉니다. 지정하지 않은 이름은 `locale`을 따릅니다.",
+      },
     ]}
   />
 </Section>

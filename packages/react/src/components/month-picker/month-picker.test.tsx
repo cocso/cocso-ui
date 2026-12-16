@@ -147,8 +147,19 @@ describe("MonthPicker", () => {
       });
       expect(document.querySelector('[role="menu"]')).toBeNull();
       expect(
-        screen.getByRole("dialog", { name: "Select month" })
+        screen.getByRole("dialog", { name: "월 선택" })
       ).toBeInTheDocument();
+    });
+  });
+
+  describe("labels", () => {
+    it("names the year arrows in the locale's language", async () => {
+      render(<MonthPicker />);
+      await userEvent.click(screen.getByRole("button", { name: "월 선택" }));
+      await waitFor(() => {
+        expect(screen.getByRole("button", { name: "이전 해" })).toBeVisible();
+      });
+      expect(screen.getByRole("button", { name: "다음 해" })).toBeVisible();
     });
   });
 });

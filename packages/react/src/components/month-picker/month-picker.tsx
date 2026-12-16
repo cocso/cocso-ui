@@ -15,12 +15,19 @@ import { Button } from "../button";
 import { Popover } from "../popover";
 import { Typography } from "../typography";
 import "../picker/picker-chrome.module.css";
+import { CalendarContainer } from "../picker/calendar-container";
+import {
+  type PickerLabels,
+  resolvePickerLabels,
+} from "../picker/picker-labels";
 import styles from "./month-picker.module.css";
 
 export interface MonthPickerProps
   extends Omit<ComponentProps<"div">, "children"> {
   dateFormat?: string;
   disabled?: boolean;
+  /** Overrides the words the picker says; the rest follow `locale`. */
+  labels?: PickerLabels;
   locale?: Locale;
   maxDate?: Date;
   minDate?: Date;
@@ -36,6 +43,7 @@ export function MonthPicker({
   onValueChange,
   trigger,
   locale = ko,
+  labels,
   dateFormat = "yyyy년 MM월",
   minDate,
   maxDate,
@@ -43,6 +51,7 @@ export function MonthPicker({
   ...props
 }: MonthPickerProps) {
   const [open, setOpen] = useState<boolean>(false);
+  const text = resolvePickerLabels(locale, labels);
 
   const handleChange = (date: Date | null) => {
     onValueChange?.(date);
@@ -56,19 +65,28 @@ export function MonthPicker({
           render={
             trigger ?? (
               <Button disabled={disabled} size="small" variant="outline">
-                {value ? format(value, dateFormat, { locale }) : "Select month"}
+                {value
+                  ? format(value, dateFormat, { locale })
+                  : text.selectMonth}
               </Button>
             )
           }
         />
-        <Popover.Content aria-label="Select month" className={styles.content}>
+        <Popover.Content
+          aria-label={text.selectMonth}
+          className={styles.content}
+        >
           <DatePicker
+            calendarContainer={CalendarContainer}
+            chooseDayAriaLabelPrefix={text.choose}
             dateFormat={dateFormat}
             disabled={disabled}
+            disabledDayAriaLabelPrefix={text.unavailable}
             inline
             locale={locale}
             maxDate={maxDate}
             minDate={minDate}
+            monthAriaLabelPrefix={text.month}
             onChange={handleChange}
             renderCustomHeader={({
               date,
@@ -86,7 +104,7 @@ export function MonthPicker({
 
                 <div className={styles.menu}>
                   <Button
-                    aria-label="Previous year"
+                    aria-label={text.previousYear}
                     className={styles.arrow}
                     disabled={prevYearButtonDisabled}
                     onClick={decreaseYear}
@@ -98,7 +116,7 @@ export function MonthPicker({
                     <ArrowIOSBackwardIcon />
                   </Button>
                   <Button
-                    aria-label="Next year"
+                    aria-label={text.nextYear}
                     className={styles.arrow}
                     disabled={nextYearButtonDisabled}
                     onClick={increaseYear}

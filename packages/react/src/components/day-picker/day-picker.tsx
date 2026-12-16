@@ -15,6 +15,11 @@ import { Button } from "../button";
 import { Popover } from "../popover";
 import "../picker/picker-chrome.module.css";
 import "../picker/picker-day-grid.module.css";
+import { CalendarContainer } from "../picker/calendar-container";
+import {
+  type PickerLabels,
+  resolvePickerLabels,
+} from "../picker/picker-labels";
 import {
   CalendarTitle,
   useYearMonthView,
@@ -26,6 +31,8 @@ export interface DayPickerProps
   extends Omit<ComponentProps<"div">, "children"> {
   dateFormat?: string;
   disabled?: boolean;
+  /** Overrides the words the picker says; the rest follow `locale`. */
+  labels?: PickerLabels;
   locale?: Locale;
   maxDate?: Date;
   minDate?: Date;
@@ -59,12 +66,14 @@ export function DayPicker({
   disabled,
   trigger,
   locale = ko,
+  labels,
   dateFormat = "yyyy년 MM월 dd일",
   minDate,
   maxDate,
   ...props
 }: DayPickerProps) {
   const [open, setOpen] = useState<boolean>(false);
+  const text = resolvePickerLabels(locale, labels);
   // The header's month opens a year-and-month grid in the same panel, so a
   // date years away is a few clicks instead of one click per month.
   const calendar = useYearMonthView(() =>
@@ -90,18 +99,24 @@ export function DayPicker({
           render={
             trigger ?? (
               <Button disabled={disabled} size="small" variant="outline">
-                {value ? format(value, dateFormat, { locale }) : "Select date"}
+                {value
+                  ? format(value, dateFormat, { locale })
+                  : text.selectDate}
               </Button>
             )
           }
         />
-        <Popover.Content aria-label="Select date" className={styles.content}>
+        <Popover.Content
+          aria-label={text.selectDate}
+          className={styles.content}
+        >
           {/* Both views stay mounted and only `hidden` flips, so the pressed
               button is never detached mid-press — a detached target can read
               as a press outside the panel and close it. */}
           <YearMonthView
             currentMonthRef={calendar.currentMonthRef}
             hidden={calendar.view !== "month"}
+            labels={text}
             locale={locale}
             maxDate={maxDate}
             minDate={minDate}
@@ -114,6 +129,8 @@ export function DayPicker({
           />
           <div hidden={calendar.view !== "day"}>
             <DatePicker
+              calendarContainer={CalendarContainer}
+              chooseDayAriaLabelPrefix={text.choose}
               dateFormat={dateFormat}
               dayClassName={(date) => {
                 const day = date.getDay();
@@ -126,6 +143,7 @@ export function DayPicker({
                 return "";
               }}
               disabled={disabled}
+              disabledDayAriaLabelPrefix={text.unavailable}
               // Always draw six weeks. A month spans five or six rows, so the panel's
               // height changed while paging months, and the Popover positioner, seeing a
               // taller panel with too little room below, flipped it above the trigger
@@ -136,6 +154,7 @@ export function DayPicker({
               locale={locale}
               maxDate={maxDate}
               minDate={minDate}
+              monthAriaLabelPrefix={text.month}
               onChange={handleChange}
               onMonthChange={calendar.setViewDate}
               openToDate={calendar.viewDate}
@@ -149,6 +168,7 @@ export function DayPicker({
                 <>
                   <CalendarTitle
                     date={date}
+                    label={text.chooseYearMonth}
                     locale={locale}
                     onPress={(panel) => calendar.openMonths(date, panel)}
                     ref={calendar.titleRef}
@@ -156,7 +176,7 @@ export function DayPicker({
 
                   <div className={styles.menu}>
                     <Button
-                      aria-label="Previous month"
+                      aria-label={text.previousMonth}
                       className={styles.arrow}
                       disabled={prevMonthButtonDisabled}
                       onClick={decreaseMonth}
@@ -168,7 +188,7 @@ export function DayPicker({
                       <ArrowIOSBackwardIcon />
                     </Button>
                     <Button
-                      aria-label="Next month"
+                      aria-label={text.nextMonth}
                       className={styles.arrow}
                       disabled={nextMonthButtonDisabled}
                       onClick={increaseMonth}

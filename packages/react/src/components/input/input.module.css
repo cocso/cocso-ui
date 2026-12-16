@@ -81,6 +81,18 @@
     transform: translateY(-50%);
   }
 
+  /* The button is only as big as its glyph — 16px, 12px in the x-small field —
+     which is under the 24px minimum target (WCAG 2.5.8) and hard to hit on a
+     phone. The pseudo-element widens what takes the press to 24px around the
+     glyph's centre without moving the glyph or the text column it reserves:
+     the inset is half the difference, so it grows the box by the same amount
+     on every side whatever the glyph's size. */
+  .toggle::before {
+    position: absolute;
+    inset: calc((100% - 24px) / 2);
+    content: "";
+  }
+
   .toggle:focus-visible {
     outline: 2px solid var(--cocso-color-focus-ring);
     outline-offset: 1px;

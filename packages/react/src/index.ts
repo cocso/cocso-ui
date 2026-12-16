@@ -26,6 +26,7 @@ export * from "./components/month-picker";
 export * from "./components/number-input";
 export * from "./components/one-time-password-field";
 export * from "./components/pagination";
+export type { PickerLabels } from "./components/picker/picker-labels";
 export * from "./components/popover";
 export * from "./components/progress";
 export * from "./components/radio-group";

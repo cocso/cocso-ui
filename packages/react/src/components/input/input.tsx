@@ -18,11 +18,29 @@ const ICON_SIZES: Record<InputSize, number> = {
   large: 16,
 };
 
+export type InputLocale = "en" | "ko";
+
+export interface InputLabels {
+  /** The reveal button's name while the value is shown. */
+  hidePassword?: string;
+  /** The reveal button's name while the value is hidden. */
+  showPassword?: string;
+}
+
+const LOCALE_LABELS: Record<InputLocale, Required<InputLabels>> = {
+  en: { hidePassword: "Hide password", showPassword: "Show password" },
+  ko: { hidePassword: "비밀번호 숨기기", showPassword: "비밀번호 보기" },
+};
+
 export interface InputProps extends Omit<ComponentProps<"input">, "size"> {
   description?: string;
   disabled?: boolean;
   error?: boolean | string;
   label?: string;
+  /** Overrides the reveal button's names; the rest follow `locale`. */
+  labels?: InputLabels;
+  /** The language of the reveal button's names. */
+  locale?: InputLocale;
   /**
    * Renders a button that reveals the value. Opt-in rather than inferred from
    * `type="password"`, so an existing password field does not grow a button on
@@ -44,6 +62,8 @@ export function Input({
   stretch = false,
   passwordToggle = false,
   label,
+  labels,
+  locale = "en",
   description,
   id: _id,
   type,
@@ -96,7 +116,11 @@ export function Input({
     >
       {inputEl}
       <button
-        aria-label={revealed ? "Hide password" : "Show password"}
+        aria-label={
+          revealed
+            ? (labels?.hidePassword ?? LOCALE_LABELS[locale].hidePassword)
+            : (labels?.showPassword ?? LOCALE_LABELS[locale].showPassword)
+        }
         aria-pressed={revealed}
         className={styles.toggle}
         disabled={disabled}

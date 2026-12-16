@@ -12,6 +12,7 @@ import type { Ref } from "react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Button } from "../button";
 import { Typography } from "../typography";
+import type { PickerLabels } from "./picker-labels";
 import styles from "./year-month-view.module.css";
 
 const MONTHS = Array.from({ length: 12 }, (_, month) => month);
@@ -109,6 +110,8 @@ export function useYearMonthView(initial: () => Date) {
 
 interface CalendarTitleProps {
   date: Date;
+  /** The button's accessible name, from the picker's labels. */
+  label: string;
   locale: Locale;
   onPress: (calendar: Element | null) => void;
   ref?: Ref<HTMLButtonElement>;
@@ -117,13 +120,14 @@ interface CalendarTitleProps {
 /** The day grid's "2026년 10월 ▾", pressed to open the month grid. */
 export function CalendarTitle({
   date,
+  label,
   locale,
   onPress,
   ref,
 }: CalendarTitleProps) {
   return (
     <button
-      aria-label="Choose year and month"
+      aria-label={label}
       className={styles.title}
       onClick={(event) =>
         onPress(event.currentTarget.closest(".react-datepicker"))
@@ -145,6 +149,7 @@ export function CalendarTitle({
 interface YearMonthViewProps {
   currentMonthRef: Ref<HTMLButtonElement>;
   hidden: boolean;
+  labels: Required<PickerLabels>;
   locale: Locale;
   maxDate?: Date;
   minDate?: Date;
@@ -161,6 +166,7 @@ interface YearMonthViewProps {
 export function YearMonthView({
   currentMonthRef,
   hidden,
+  labels,
   locale,
   maxDate,
   minDate,
@@ -184,7 +190,7 @@ export function YearMonthView({
     <div className={styles.monthView} hidden={hidden} style={{ minHeight }}>
       <div className={styles.monthHeader}>
         <button
-          aria-label="Back to days"
+          aria-label={labels.backToDays}
           className={styles.title}
           onClick={onBack}
           type="button"
@@ -199,7 +205,7 @@ export function YearMonthView({
 
         <div className={styles.menu}>
           <Button
-            aria-label="Previous year"
+            aria-label={labels.previousYear}
             className={styles.arrow}
             disabled={minDate !== undefined && year - 1 < minDate.getFullYear()}
             onClick={() => onYearChange(new Date(year - 1, 0, 1))}
@@ -211,7 +217,7 @@ export function YearMonthView({
             <ArrowIOSBackwardIcon />
           </Button>
           <Button
-            aria-label="Next year"
+            aria-label={labels.nextYear}
             className={styles.arrow}
             disabled={maxDate !== undefined && year + 1 > maxDate.getFullYear()}
             onClick={() => onYearChange(new Date(year + 1, 0, 1))}

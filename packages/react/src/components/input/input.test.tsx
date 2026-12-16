@@ -176,6 +176,38 @@ describe("Input", () => {
       expect(pressed).toHaveAttribute("aria-pressed", "true");
     });
 
+    it("names the action in Korean when locale is ko", async () => {
+      render(
+        <Input
+          aria-label="비밀번호"
+          locale="ko"
+          passwordToggle
+          type="password"
+        />
+      );
+      await userEvent.click(
+        screen.getByRole("button", { name: "비밀번호 보기" })
+      );
+      expect(
+        screen.getByRole("button", { name: "비밀번호 숨기기" })
+      ).toBeInTheDocument();
+    });
+
+    it("lets labels override the locale's names", () => {
+      render(
+        <Input
+          aria-label="PIN"
+          labels={{ showPassword: "PIN 보기" }}
+          locale="ko"
+          passwordToggle
+          type="password"
+        />
+      );
+      expect(
+        screen.getByRole("button", { name: "PIN 보기" })
+      ).toBeInTheDocument();
+    });
+
     it("does not submit the form it sits in", async () => {
       const onSubmit = vi.fn((event: React.FormEvent) => {
         event.preventDefault();

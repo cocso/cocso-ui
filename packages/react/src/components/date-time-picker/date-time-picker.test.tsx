@@ -38,7 +38,7 @@ describe("DateTimePicker", () => {
     it("does not show the calendar before the trigger is clicked", () => {
       render(<DateTimePicker trigger={trigger} />);
       expect(
-        screen.queryByLabelText("Select date and time")
+        screen.queryByLabelText("날짜와 시각 선택")
       ).not.toBeInTheDocument();
     });
 
@@ -185,7 +185,7 @@ describe("DateTimePicker", () => {
       });
       expect(document.querySelector('[role="menu"]')).toBeNull();
       expect(
-        screen.getByRole("dialog", { name: "Select date and time" })
+        screen.getByRole("dialog", { name: "날짜와 시각 선택" })
       ).toBeInTheDocument();
     });
   });
@@ -203,24 +203,22 @@ describe("DateTimePicker", () => {
       await openPopover();
 
       await userEvent.click(
-        screen.getByRole("button", { name: "Choose year and month" })
+        screen.getByRole("button", { name: "연도와 월 선택" })
       );
       expect(
-        screen.getByRole("button", { name: "Back to days" })
+        screen.getByRole("button", { name: "날짜로 돌아가기" })
       ).toHaveTextContent("2026년");
       expect(screen.getByRole("button", { name: "10월" })).toHaveAttribute(
         "aria-current",
         "date"
       );
 
-      await userEvent.click(
-        screen.getByRole("button", { name: "Previous year" })
-      );
+      await userEvent.click(screen.getByRole("button", { name: "이전 해" }));
       await userEvent.click(screen.getByRole("button", { name: "3월" }));
 
       expect(screen.getByText("2025년 3월")).toBeInTheDocument();
       expect(
-        screen.getByRole("button", { name: "Choose year and month" })
+        screen.getByRole("button", { name: "연도와 월 선택" })
       ).toHaveFocus();
       // Moving around is not picking: the value stays until a day and a time are chosen.
       expect(onValueChange).not.toHaveBeenCalled();
@@ -237,16 +235,27 @@ describe("DateTimePicker", () => {
       );
       await openPopover();
       await userEvent.click(
-        screen.getByRole("button", { name: "Choose year and month" })
+        screen.getByRole("button", { name: "연도와 월 선택" })
       );
 
       expect(screen.getByRole("button", { name: "2월" })).toBeDisabled();
       expect(screen.getByRole("button", { name: "3월" })).toBeEnabled();
       expect(screen.getByRole("button", { name: "9월" })).toBeDisabled();
-      expect(
-        screen.getByRole("button", { name: "Previous year" })
-      ).toBeDisabled();
-      expect(screen.getByRole("button", { name: "Next year" })).toBeDisabled();
+      expect(screen.getByRole("button", { name: "이전 해" })).toBeDisabled();
+      expect(screen.getByRole("button", { name: "다음 해" })).toBeDisabled();
+    });
+  });
+
+  describe("labels", () => {
+    it("names the time list in the locale's language", async () => {
+      render(<DateTimePicker trigger={trigger} />);
+      await userEvent.click(
+        screen.getByRole("button", { name: "Select date and time" })
+      );
+      await waitFor(() => {
+        expect(screen.getByRole("listbox", { name: "시각" })).toBeVisible();
+      });
+      expect(screen.getByRole("button", { name: "이전 달" })).toBeVisible();
     });
   });
 });
